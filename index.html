@@ -13,14 +13,15 @@
 }
 
 body {
+    position: relative;
     margin: 0;
     min-height: 100vh;
     display: grid;
     place-items: center;
-    padding: 24px;
+    padding: 70px 24px 24px;
 
     background:
-        linear-gradient(rgba(30,20,40,0.25), rgba(30,20,40,0.25)),
+        linear-gradient(rgba(30,20,40,.25),rgba(30,20,40,.25)),
         url('background.jpg') center center / cover no-repeat fixed;
 
     color: #392b4b;
@@ -29,23 +30,22 @@ body {
 
 /* Кнопка сворачивания */
 #collapseBtn {
-    position: fixed;
+    position: absolute;
     top: 20px;
     right: 20px;
-    z-index: 1000;
+    z-index: 10;
 
-    border: none;
+    border: 0;
     border-radius: 12px;
     padding: 12px 22px;
 
     background: #8060a6;
     color: white;
-
     font: 14px Arial, sans-serif;
     cursor: pointer;
 
-    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
-    transition: 0.2s;
+    box-shadow: 0 4px 15px rgba(0,0,0,.25);
+    transition: background .2s, transform .2s;
 }
 
 #collapseBtn:hover {
@@ -53,19 +53,18 @@ body {
     transform: scale(1.05);
 }
 
+/* Карточка */
 .card {
     width: min(100%, 620px);
     padding: clamp(28px, 7vw, 58px);
     text-align: center;
 
-    background: rgba(255,252,255,0.9);
+    background: rgba(255,252,255,.9);
     border: 1px solid #dfd0ef;
     border-radius: 24px;
 
-    box-shadow: 0 18px 60px rgba(73,48,104,0.15);
+    box-shadow: 0 18px 60px rgba(73,48,104,.15);
     backdrop-filter: blur(5px);
-
-    transition: opacity 0.3s, transform 0.3s;
 }
 
 .card.hidden {
@@ -93,18 +92,19 @@ h1 {
     max-width: 390px;
 }
 
-#open {
+button#open {
     border: 0;
     border-radius: 999px;
     padding: 14px 28px;
     background: #8060a6;
     color: white;
     font: 14px Arial, sans-serif;
+    letter-spacing: .04em;
     cursor: pointer;
     transition: .2s;
 }
 
-#open:hover {
+button#open:hover {
     background: #674887;
     transform: translateY(-2px);
 }
@@ -115,6 +115,7 @@ h1 {
     margin: 8px 0 20px;
 }
 
+/* Письмо */
 #letter {
     display: none;
     text-align: left;
@@ -149,9 +150,10 @@ h1 {
     }
 }
 
-@media (max-width: 600px) {
+/* Телефоны */
+@media(max-width:600px) {
     body {
-        padding: 15px;
+        padding: 65px 15px 15px;
         background-attachment: scroll;
     }
 
@@ -169,7 +171,7 @@ h1 {
 
 <body>
 
-<button id="collapseBtn">Свернуть ✕</button>
+<button id="collapseBtn" type="button">Свернуть ✕</button>
 
 <main class="card" id="card">
 
@@ -181,7 +183,7 @@ h1 {
 
     <p class="intro">Думаю, так будет необычно</p>
 
-    <button id="open">сюда тыкай</button>
+    <button id="open" type="button">сюда тыкай</button>
 
     <section id="letter" aria-live="polite">
 Милая, я тебя настолько сильно люблю и ценю. Я очень хочу, чтобы у нас с тобой все получилось. Даже не знаю, что бы я без тебя делал. Спасибо тебе за всё, Танюша. За то, что ты есть в моей жизни, за каждый момент и за то, что делаешь меня счастливее, я помню буквально все, что мы с тобой успели пройти, как впервые взялись за руку и как впервые обнял тебя у остановки в 22:03. Я очень дорожу тобой и надеюсь, что впереди у нас будет еще много прекрасных моментов вместе ♥
@@ -198,11 +200,9 @@ const collapseBtn = document.getElementById('collapseBtn');
 collapseBtn.addEventListener('click', function() {
     card.classList.toggle('hidden');
 
-    if (card.classList.contains('hidden')) {
-        collapseBtn.textContent = 'Развернуть ♥';
-    } else {
-        collapseBtn.textContent = 'Свернуть ✕';
-    }
+    this.textContent = card.classList.contains('hidden')
+        ? 'Развернуть ♥'
+        : 'Свернуть ✕';
 });
 
 document.getElementById('open').addEventListener('click', function() {
