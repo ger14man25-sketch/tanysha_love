@@ -19,24 +19,57 @@ body {
     place-items: center;
     padding: 24px;
 
-    /* Фотография на весь экран */
     background:
-        linear-gradient(rgba(30,20,40,0.35), rgba(30,20,40,0.35)),
+        linear-gradient(rgba(30,20,40,0.25), rgba(30,20,40,0.25)),
         url('background.jpg') center center / cover no-repeat fixed;
 
     color: #392b4b;
     font-family: Georgia, "Times New Roman", serif;
 }
 
+/* Кнопка сворачивания */
+#collapseBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+
+    background: #8060a6;
+    color: white;
+
+    font: 14px Arial, sans-serif;
+    cursor: pointer;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    transition: 0.2s;
+}
+
+#collapseBtn:hover {
+    background: #674887;
+    transform: scale(1.05);
+}
+
 .card {
     width: min(100%, 620px);
     padding: clamp(28px, 7vw, 58px);
     text-align: center;
+
     background: rgba(255,252,255,0.9);
     border: 1px solid #dfd0ef;
     border-radius: 24px;
+
     box-shadow: 0 18px 60px rgba(73,48,104,0.15);
     backdrop-filter: blur(5px);
+
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.card.hidden {
+    display: none;
 }
 
 .eyebrow {
@@ -60,19 +93,18 @@ h1 {
     max-width: 390px;
 }
 
-button {
+#open {
     border: 0;
     border-radius: 999px;
     padding: 14px 28px;
     background: #8060a6;
     color: white;
     font: 14px Arial, sans-serif;
-    letter-spacing: .04em;
     cursor: pointer;
     transition: .2s;
 }
 
-button:hover {
+#open:hover {
     background: #674887;
     transform: translateY(-2px);
 }
@@ -117,7 +149,6 @@ button:hover {
     }
 }
 
-/* Для телефонов */
 @media (max-width: 600px) {
     body {
         padding: 15px;
@@ -127,13 +158,20 @@ button:hover {
     .card {
         border-radius: 20px;
     }
+
+    #collapseBtn {
+        top: 12px;
+        right: 12px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<main class="card">
+<button id="collapseBtn">Свернуть ✕</button>
+
+<main class="card" id="card">
 
     <div class="eyebrow">небольшое послание для тебя ♥</div>
 
@@ -154,6 +192,19 @@ button:hover {
 </main>
 
 <script>
+const card = document.getElementById('card');
+const collapseBtn = document.getElementById('collapseBtn');
+
+collapseBtn.addEventListener('click', function() {
+    card.classList.toggle('hidden');
+
+    if (card.classList.contains('hidden')) {
+        collapseBtn.textContent = 'Развернуть ♥';
+    } else {
+        collapseBtn.textContent = 'Свернуть ✕';
+    }
+});
+
 document.getElementById('open').addEventListener('click', function() {
     document.getElementById('letter').classList.add('show');
     this.textContent = 'Письмо открыто';
