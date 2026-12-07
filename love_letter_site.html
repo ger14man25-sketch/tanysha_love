@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7eee8">
+<title>Для тебя</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
+    background:radial-gradient(circle at 20% 15%,#fbf7ff 0,#eee5fb 48%,#d9c8ee 100%);
+    color:#392b4b;font-family:Georgia,"Times New Roman",serif}
+  .card{width:min(100%,620px);padding:clamp(28px,7vw,58px);text-align:center;
+    background:rgba(255,252,255,.9);border:1px solid #dfd0ef;border-radius:24px;
+    box-shadow:0 18px 60px rgba(73,48,104,.15)}
+  .eyebrow{font:12px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#9276ad}
+  h1{font-size:clamp(30px,7vw,46px);font-weight:normal;margin:18px 0 12px}
+  .intro{font-size:17px;line-height:1.7;color:#756184;margin:0 auto 28px;max-width:390px}
+  button{border:0;border-radius:999px;padding:14px 28px;background:#8060a6;color:white;
+    font:14px Arial,sans-serif;letter-spacing:.04em;cursor:pointer;transition:.2s}
+  button:hover{background:#674887;transform:translateY(-2px)}
+  .heart{font-size:22px;color:#9a75c5;margin:8px 0 20px}
+  #letter{display:none;text-align:left;margin-top:30px;padding-top:26px;border-top:1px solid #dfd0ef;
+    font-size:18px;line-height:1.85;white-space:pre-wrap;animation:appear .7s ease}
+  #letter.show{display:block}
+  .signature{text-align:right;margin-top:22px;color:#8060a6;font-style:italic}
+  @keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="eyebrow">небольшое послание для тебя <3</div>
+  <h1>У меня есть кое что для тебя Танюша</h1>
+  <div class="heart">♥</div>
+  <p class="intro">Думаю так быдет необычно</p>
+  <button id="open">сюда тыкай</button>
+  <section id="letter" aria-live="polite">
+    Милая, я тебя настолько сильно люблю и ценю. Я очень хочу, чтобы у нас с тобой все получилось. Даже не знаю, что бы я без тебя делал. Спасибо тебе за всё, Танюша. За то, что ты есть в моей жизни, за каждый момент и за то, что делаешь меня счастливее,я помню буквально все,что мы с тобой успели пройти,как впервые взялись за руку и как впервые обнял тебя у остановки в 22:03. Я очень дорожу тобой и надеюсь, что впереди у нас будет еще много прекрасных моментов вместе ♥
+
+    <div class="signature">С любовью, Вилли</div>
+  </section>
+</main>
+<script>
+document.getElementById('open').addEventListener('click',function(){
+  document.getElementById('letter').classList.add('show');
+  this.textContent='Письмо открыто';
+  this.disabled=true;
+});
+</script>
+</body>
+</html>
